@@ -137,7 +137,7 @@ public class MahasiswaController {
         model.addAttribute("jamList", Arrays.asList("07.00", "08.00", "09.00", "10.00", "11.00", "12.00",
                 "13.00", "14.00", "15.00", "16.00", "17.00"));
 
-        return "dashboardMahasiswa";
+        return "Mahasiswa/dashboardMahasiswa";
     }
 
     @PostMapping("/mahasiswa/matkul/tambah")
@@ -324,7 +324,7 @@ public class MahasiswaController {
         model.addAttribute("jadwalList", jadwalList);
         model.addAttribute("anggotaPerKelompok", anggotaPerKelompok);
 
-        return "jadwalMahasiswa";
+        return "Mahasiswa/jadwalMahasiswa";
     }
 
     // =====================================================
@@ -387,7 +387,7 @@ public class MahasiswaController {
         model.addAttribute("calonAnggota", calonAnggota);
        
 
-        return "kelompokMahasiswa";
+        return "Mahasiswa/kelompokMahasiswa";
     }
 
     @PostMapping("/mahasiswa/kelompok/submit")

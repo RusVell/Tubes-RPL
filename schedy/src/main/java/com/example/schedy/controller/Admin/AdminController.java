@@ -1,4 +1,4 @@
-package com.example.schedy.controller;
+package com.example.schedy.controller.Admin;
 
 import com.example.schedy.entity.Users;
 import com.example.schedy.entity.JadwalUjian;
@@ -66,7 +66,7 @@ public class AdminController {
 
     @GetMapping("/admin")
     public String dashboard(HttpSession session, Model model) {
-        String halaman = adminOnly(session, "Dashboard_Admin");
+        String halaman = adminOnly(session, "Admin/Dashboard_Admin");
         if (halaman.startsWith("redirect:"))
             return halaman;
         Integer idSemester = isiPilihanSemester(session, model);
@@ -143,7 +143,7 @@ public class AdminController {
 
     @GetMapping("/admin/semester")
     public String kelolaSemester(HttpSession session, Model model) {
-        String view = adminOnly(session, "Kelola_Semester_Admin");
+        String view = adminOnly(session, "Admin/Kelola_Semester_Admin");
         if (view.startsWith("redirect:"))
             return view;
         isiPilihanSemester(session, model);
@@ -167,7 +167,7 @@ public class AdminController {
             @RequestParam String jenisSemester,
             RedirectAttributes redirect) {
 
-        String halaman = adminOnly(session, "Kelola_Semester_Admin");
+        String halaman = adminOnly(session, "Admin/Kelola_Semester_Admin");
         if (halaman.startsWith("redirect:"))
             return halaman;
 
@@ -210,7 +210,7 @@ public class AdminController {
 
     @GetMapping("/admin/import-csv")
     public String importCsv(HttpSession session, Model model) {
-        String view = adminOnly(session, "Import_CSV_Admin");
+        String view = adminOnly(session, "Admin/Import_CSV_Admin");
         if (view.startsWith("redirect:"))
             return view;
         isiPilihanSemester(session, model);
@@ -220,7 +220,7 @@ public class AdminController {
     @GetMapping("/admin/data-akademik")
     public String dataAkademik(HttpSession session, Model model,
             @RequestParam(defaultValue = "akun") String kategori) {
-        String view = adminOnly(session, "Data_Akademik_Admin");
+        String view = adminOnly(session, "Admin/Data_Akademik_Admin");
         if (view.startsWith("redirect:"))
             return view;
         isiDataAkademik(session, model, kategori);
@@ -232,7 +232,7 @@ public class AdminController {
             @ModelAttribute("akunForm") AkunForm form,
             BindingResult errors, Model model, RedirectAttributes redirect) {
 
-        String halaman = adminOnly(session, "Data_Akademik_Admin");
+        String halaman = adminOnly(session, "Admin/Data_Akademik_Admin");
         if (halaman.startsWith("redirect:"))
             return halaman;
 
@@ -264,7 +264,7 @@ public class AdminController {
     @PostMapping("/admin/data-akademik/mata-kuliah")
     public String tambahMataKuliah(HttpSession session, @ModelAttribute("matkulForm") MatkulForm form,
             BindingResult errors, Model model, RedirectAttributes redirect) {
-        String view = adminOnly(session, "Data_Akademik_Admin");
+        String view = adminOnly(session, "Admin/Data_Akademik_Admin");
         if (view.startsWith("redirect:"))
             return view;
         Integer semesterId = isiDataAkademik(session, model, "mata-kuliah");
@@ -293,7 +293,7 @@ public class AdminController {
             @ModelAttribute("kuliahForm") KuliahForm form,
             BindingResult errors, Model model, RedirectAttributes redirect) {
 
-        String halaman = adminOnly(session, "Data_Akademik_Admin");
+        String halaman = adminOnly(session, "Admin/Data_Akademik_Admin");
         if (halaman.startsWith("redirect:"))
             return halaman;
 
@@ -344,7 +344,7 @@ public class AdminController {
             @ModelAttribute("ujianForm") JadwalUjianForm form,
             BindingResult errors, Model model, RedirectAttributes redirect) {
 
-        String halaman = adminOnly(session, "Data_Akademik_Admin");
+        String halaman = adminOnly(session, "Admin/Data_Akademik_Admin");
         if (halaman.startsWith("redirect:"))
             return halaman;
 

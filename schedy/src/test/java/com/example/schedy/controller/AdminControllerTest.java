@@ -20,6 +20,8 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import com.example.schedy.controller.Admin.AdminController;
 import com.example.schedy.entity.JadwalPresentasiMahasiswa;
 import com.example.schedy.entity.Kelas;
 import com.example.schedy.entity.KelompokMahasiswa;
@@ -136,7 +138,7 @@ public class AdminControllerTest{
         long belumDijadwalkan =
                 (long) model.getAttribute("jumlahunscheduled");
 
-        assertEquals("Dashboard_Admin", hasil); //pengecekan nama halaman apakah sudah sesuai
+        assertEquals("Admin/Dashboard_Admin", hasil); //pengecekan nama halaman apakah sudah sesuai
         assertEquals(2, model.getAttribute("TotalKelompok"));
         assertEquals(1, sudahDijadwalkan);//cek apakah benar scheduledmnya
         assertEquals(1, belumDijadwalkan);//cek apakah salah unschedulednya
@@ -164,7 +166,7 @@ public class AdminControllerTest{
         assertEquals("redirect:/admin", tujuan);
 
         String halaman = adminController.dashboard(session, model);
-        assertEquals("Dashboard_Admin", halaman);
+        assertEquals("Admin/Dashboard_Admin", halaman);
         assertEquals(2, session.getAttribute("idSemester"));
         assertEquals(2, model.getAttribute("idSemester"));
         verify(kelasRepository).findBySemester_IdSemester(2);
