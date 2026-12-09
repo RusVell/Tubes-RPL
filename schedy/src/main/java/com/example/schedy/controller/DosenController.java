@@ -116,7 +116,7 @@ public class DosenController {
 
         isiTopbar(model, user, idSemester);
 
-        return "Dashboard_Dosen";
+        return "Dosen/Dashboard_Dosen";
     }
 
     @GetMapping("/JadwalPresentasi")
@@ -247,7 +247,7 @@ public class DosenController {
 
         isiTopbar(model, user, getIdSemester(session));
 
-        return "Jadwal_Presentasi";
+        return "Dosen/Jadwal_Presentasi";
     }
 
     @PostMapping("/dashboard/buatKelompok")
@@ -381,7 +381,7 @@ public class DosenController {
 
         isiTopbar(model, user, idSemester);
 
-        return "PenetapanJadwal";
+        return "Dosen/PenetapanJadwal";
     }
 
     @PostMapping("/penetapanJadwal/buatslotpresentasi")

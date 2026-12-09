@@ -1,4 +1,4 @@
-package com.example.schedy.controller;
+package com.example.schedy.controller.Admin;
 
 import java.time.DateTimeException;
 import java.util.Set;
