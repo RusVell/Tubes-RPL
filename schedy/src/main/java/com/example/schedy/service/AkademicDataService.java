@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Service
 public class AkademicDataService {
     public static final List<String> ROLES = List.of("MAHASISWA", "DOSEN", "ADMIN");
-    public static final List<String> DAYS = List.of("SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU", "MINGGU");
+    public static final List<String> DAYS = List.of("SENIN", "SELASA", "RABU", "KAMIS", "JUMAT");
 
     //Data Transfer Object agar mudah dikirim dari controller ke service , penyederhaan dari constructor
     public record AkunForm(String nama, String nomor_induk, String role) {
