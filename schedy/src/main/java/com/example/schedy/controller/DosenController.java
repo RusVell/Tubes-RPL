@@ -9,10 +9,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.time.DayOfWeek;
-import java.time.LocalDate;
+
 import java.time.temporal.TemporalAdjusters;
 
-import org.aspectj.weaver.patterns.ConcreteCflowPointcut.Slot;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -43,14 +42,11 @@ import com.example.schedy.repository.JadwalPresentasiMahasiswaRepository;
 import com.example.schedy.repository.KelasRepository;
 import com.example.schedy.repository.KelompokMahasiswaRepository;
 import com.example.schedy.repository.MahasiswaRepository;
-import com.example.schedy.repository.MataKuliahRepository;
+
 import com.example.schedy.repository.SemesterRepository;
 import com.example.schedy.repository.SlotPresentasiRepository;
 import com.example.schedy.repository.UsersRepository;
-import com.example.schedy.entity.SlotPresentasi;
-import com.example.schedy.entity.JadwalPresentasiMahasiswa;
-import com.example.schedy.repository.SlotPresentasiRepository;
-import com.example.schedy.repository.JadwalPresentasiMahasiswaRepository;
+
 
 import jakarta.servlet.http.HttpSession;
 
