@@ -7,17 +7,19 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
 
 @Service
 public class AkademicDataService {
     public static final List<String> ROLES = List.of("MAHASISWA", "DOSEN", "ADMIN");
     public static final List<String> DAYS = List.of("SENIN", "SELASA", "RABU", "KAMIS", "JUMAT");
 
-    //Data Transfer Object agar mudah dikirim dari controller ke service , penyederhaan dari constructor
+    // Data Transfer Object agar mudah dikirim dari controller ke service ,
+    // penyederhaan dari constructor
     public record AkunForm(String nama, String nomor_induk, String role) {
     }
 
@@ -89,19 +91,19 @@ public class AkademicDataService {
             throw new IllegalArgumentException("NIP/NIDN dosen " + nidn + " belum terdaftar.");
         }
 
-        List<JadwalMengawasUjianGuru> listmengawas=new ArrayList<>();
-        listmengawas=pengawasRepository.findByDosen_NidnAndTanggal(nidn, form.tanggal());
-        boolean bentrok=false;
-        
-        for (JadwalMengawasUjianGuru jadwalLama: listmengawas){
-            boolean mulaiSebelumSelesai=form.jam_mulai().isBefore(jadwalLama.getJamSelesai());
-            boolean Selesaisetelahmulai=form.jam_selesai().isAfter(jadwalLama.getJamMulai());
-            if(mulaiSebelumSelesai && Selesaisetelahmulai){
-                bentrok=true;
+        List<JadwalMengawasUjianGuru> listmengawas = new ArrayList<>();
+        listmengawas = pengawasRepository.findByDosen_NidnAndTanggal(nidn, form.tanggal());
+        boolean bentrok = false;
+
+        for (JadwalMengawasUjianGuru jadwalLama : listmengawas) {
+            boolean mulaiSebelumSelesai = form.jam_mulai().isBefore(jadwalLama.getJamSelesai());
+            boolean Selesaisetelahmulai = form.jam_selesai().isAfter(jadwalLama.getJamMulai());
+            if (mulaiSebelumSelesai && Selesaisetelahmulai) {
+                bentrok = true;
                 break;
             }
         }
-      
+
         if (bentrok) {
             throw new IllegalArgumentException("Jadwal mengawas dosen " + nidn
                     + " sudah ada atau bertabrakan pada tanggal " + form.tanggal() + ".");
@@ -114,21 +116,21 @@ public class AkademicDataService {
         jadwal.setJamSelesai(form.jam_selesai());
         pengawasRepository.save(jadwal);
     }
-    public void cekBentrokMengawas(String nidn,LocalDate tanggal, LocalTime jamMulai,LocalTime jamselesai){
-         if (!jamselesai.isAfter(jamMulai)) { // buat cek bentrok ngawas di controller si guru
-        throw new IllegalArgumentException(
-                "Jam selesai harus setelah jam mulai.");
-    }
 
-    for (JadwalMengawasUjianGuru jadwal :
-            pengawasRepository.findByDosen_NidnAndTanggal(nidn, tanggal)) {
-
-        if (jamMulai.isBefore(jadwal.getJamSelesai())
-                && jamselesai.isAfter(jadwal.getJamMulai())) {
+    public void cekBentrokMengawas(String nidn, LocalDate tanggal, LocalTime jamMulai, LocalTime jamselesai) {
+        if (!jamselesai.isAfter(jamMulai)) { // buat cek bentrok ngawas di controller si guru
             throw new IllegalArgumentException(
-                    "Slot presentasi bentrok dengan jadwal mengawas ujian.");
+                    "Jam selesai harus setelah jam mulai.");
         }
-    }
+
+        for (JadwalMengawasUjianGuru jadwal : pengawasRepository.findByDosen_NidnAndTanggal(nidn, tanggal)) {
+
+            if (jamMulai.isBefore(jadwal.getJamSelesai())
+                    && jamselesai.isAfter(jadwal.getJamMulai())) {
+                throw new IllegalArgumentException(
+                        "Slot presentasi bentrok dengan jadwal mengawas ujian.");
+            }
+        }
     }
 
     @Transactional
@@ -142,7 +144,15 @@ public class AkademicDataService {
         String number = form.nomor_induk().strip();
         if (users.existsByUsername(number) || mahasiswa.existsById(number) || dosen.existsById(number))
             throw new IllegalArgumentException("NPM/NIDN sudah digunakan oleh akun lain.");
-        String password = "123";
+
+        String password;
+        if (number.length() >= 2) {
+           
+            password = "123" + number.substring(number.length()-2);
+        } else {
+            password = "123";
+        }
+
         Users user = new Users();
         user.setNama(form.nama().strip());
         user.setUsername(number);
@@ -218,25 +228,25 @@ public class AkademicDataService {
     }
 
     public List<Kelas> cariKelas(String code, String name, Integer semesterId) {
-      List<Kelas> hasilpencarian=new ArrayList<>();
-      if(semesterId==null){
-        return  hasilpencarian;
-      }
-      List<Kelas>daftarkelas=classes.findBySemester_IdSemester(semesterId);
-      for(Kelas kelas: daftarkelas){
-        if(kelas.getMataKuliah()==null){
-            continue;
+        List<Kelas> hasilpencarian = new ArrayList<>();
+        if (semesterId == null) {
+            return hasilpencarian;
         }
-        String kode=kelas.getMataKuliah().getKodeMatkul();
-        String nama=kelas.getNamaKelas();
-           boolean kodeSesuai = code.equalsIgnoreCase(kode);
-        boolean kelasSesuai = name.equalsIgnoreCase(nama);
+        List<Kelas> daftarkelas = classes.findBySemester_IdSemester(semesterId);
+        for (Kelas kelas : daftarkelas) {
+            if (kelas.getMataKuliah() == null) {
+                continue;
+            }
+            String kode = kelas.getMataKuliah().getKodeMatkul();
+            String nama = kelas.getNamaKelas();
+            boolean kodeSesuai = code.equalsIgnoreCase(kode);
+            boolean kelasSesuai = name.equalsIgnoreCase(nama);
 
-        if (kodeSesuai && kelasSesuai) {
-            hasilpencarian.add(kelas);
+            if (kodeSesuai && kelasSesuai) {
+                hasilpencarian.add(kelas);
+            }
         }
-      }
-      return  hasilpencarian;
+        return hasilpencarian;
     }
 
     @Transactional
@@ -257,23 +267,24 @@ public class AkademicDataService {
             throw new IllegalArgumentException(
                     "Kode mata kuliah dan nama kelas harus cocok dengan satu kelas pada semester yang dipilih.");
         Kelas kelas = matches.getFirst();
-        List<JadwalKuliah> daftarjadwal=schedules.findByKelas_IdKelas(kelas.getIdKelas());
-        boolean bentrok=false;
-        for(JadwalKuliah jadwal: daftarjadwal){
-            if(jadwal.getJamMulai()==null||jadwal.getJamSelesai()==null){
+        List<JadwalKuliah> daftarjadwal = schedules.findByKelas_IdKelas(kelas.getIdKelas());
+        boolean bentrok = false;
+        for (JadwalKuliah jadwal : daftarjadwal) {
+            if (jadwal.getJamMulai() == null || jadwal.getJamSelesai() == null) {
                 continue;
             }
-            boolean hariSama=form.hari().equals(jadwal.getHari());
-            boolean mulaiSebelumsSelesai=form.jam_mulai().isBefore(jadwal.getJamSelesai());
-            boolean selesaiSetelahMulai=form.jam_selesai().isAfter(jadwal.getJamMulai());
-            if(hariSama &&mulaiSebelumsSelesai && selesaiSetelahMulai){
-                bentrok=true;
+            boolean hariSama = form.hari().equals(jadwal.getHari());
+            boolean mulaiSebelumsSelesai = form.jam_mulai().isBefore(jadwal.getJamSelesai());
+            boolean selesaiSetelahMulai = form.jam_selesai().isAfter(jadwal.getJamMulai());
+            if (hariSama && mulaiSebelumsSelesai && selesaiSetelahMulai) {
+                bentrok = true;
                 break;
             }
         }
 
-        if(bentrok){
-            throw new IllegalArgumentException("Jadwal kelas ini sudah ada atau bertabrakan "+ "pada hari dan jam tersebut");
+        if (bentrok) {
+            throw new IllegalArgumentException(
+                    "Jadwal kelas ini sudah ada atau bertabrakan " + "pada hari dan jam tersebut");
         }
         JadwalKuliah jadwal = new JadwalKuliah();
         jadwal.setKelas(kelas);
@@ -306,7 +317,8 @@ public class AkademicDataService {
 
         if (kodeMatkul.length() > 20 || namaKelas.length() > 20
                 || jenisUjian.length() > 50 || ruangan.length() > 100) {
-            throw new IllegalArgumentException("Data ujian terlalu panjang. Periksa kode, kelas, jenis ujian, dan ruangan.");
+            throw new IllegalArgumentException(
+                    "Data ujian terlalu panjang. Periksa kode, kelas, jenis ujian, dan ruangan.");
         }
 
         // 2. Jam selesai harus lebih besar dari jam mulai.

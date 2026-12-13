@@ -47,7 +47,6 @@ import com.example.schedy.repository.SemesterRepository;
 import com.example.schedy.repository.SlotPresentasiRepository;
 import com.example.schedy.repository.UsersRepository;
 
-
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -229,10 +228,10 @@ public class DosenController {
 
         for (int jam = 8; jam <= 17; jam++) {
             daftarWaktu.add(String.format("%02d:00", jam));
-            if(jam<17){
-            daftarWaktu.add(String.format("%02d:30", jam));}
+            if (jam < 17) {
+                daftarWaktu.add(String.format("%02d:30", jam));
+            }
         }
-        
 
         model.addAttribute("daftarWaktu", daftarWaktu);
 
@@ -268,6 +267,11 @@ public class DosenController {
         }
 
         Optional<Kelas> kelasOpt = kelasRepository.findById(idKelas);
+        if (kelasOpt.isEmpty()) {
+            redirectAttributes.addFlashAttribute(
+                    "error", "Kelas tidak ditemukan.");
+            return "redirect:/dosen/dashboard";
+        }
         Kelas kelas = kelasOpt.get();
 
         KelompokMahasiswa newKelompok = new KelompokMahasiswa();
@@ -426,8 +430,7 @@ public class DosenController {
             @RequestParam(required = false) List<Integer> idKelompokSelect,
             @RequestParam(required = false) List<Integer> idSlot,
             HttpSession session,
-            RedirectAttributes redirectAttributes
-            ) {
+            RedirectAttributes redirectAttributes) {
         Users user = (Users) session.getAttribute("loggedUser");
         if (user == null || !user.getRole().equals("DOSEN")) {
             return "redirect:/login";
