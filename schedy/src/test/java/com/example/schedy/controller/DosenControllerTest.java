@@ -70,7 +70,7 @@ class DosenControllerTest {
 
     @ParameterizedTest
     @CsvSource(value = { "1,2", "2,1", "4,3", "2,7", "7,7", "NULL,3", "2,NULL" }, nullValues = "NULL")
-    void menolakBatasAnggotaTidakValidTanpaMenyimpan(Integer min, Integer max) {
+    void tambahKelompokInvalid(Integer min, Integer max) {
         String hasil = controller.buatKelompok(1, "Tim A", min, max, session, redirect);
 
         assertEquals("redirect:/dosen/dashboard", hasil);
@@ -81,7 +81,7 @@ class DosenControllerTest {
 
     @ParameterizedTest
     @CsvSource({ "2,2", "2,6", "3,5", "6,6" })
-    void menyimpanBatasAnggotaValidTermasukBatasYangSama(Integer min, Integer max) {
+    void tambahKelompokSukses(Integer min, Integer max) {
         Kelas kelas = new Kelas();
         kelas.setIdKelas(1);
         when(kelasRepository.findById(1)).thenReturn(Optional.of(kelas));
@@ -152,19 +152,5 @@ class DosenControllerTest {
         verify(jadwalMengawasUjianGuruRepository).save(any(JadwalMengawasUjianGuru.class));
 
         assertEquals("redirect:/dosen/penetapanJadwal", hasil);
-    }
-
-    @Test
-    void tambahKelompokSukses() {
-        Kelas kelas = new Kelas();
-        kelas.setIdKelas(1);
-
-        when(kelasRepository.findById(1)).thenReturn(Optional.of(kelas));
-
-        String hasil = controller.buatKelompok(1, "Kelompok 3 - CDE", 2, 5, session, redirect);
-
-        verify(kelompokMahasiswaRepository).save(any(KelompokMahasiswa.class));
-
-        assertEquals("redirect:/dosen/dashboard", hasil);
     }
 }
