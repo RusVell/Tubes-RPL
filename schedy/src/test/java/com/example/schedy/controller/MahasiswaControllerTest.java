@@ -254,7 +254,7 @@ class MahasiswaControllerTest {
 
         String hasil = mahasiswaController.lihatJadwal(session, model);
 
-        assertEquals("jadwalMahasiswa", hasil);
+        assertEquals("Mahasiswa/jadwalMahasiswa", hasil);
         List<?> jadwalList = (List<?>) model.getAttribute("jadwalList");
         assertEquals(1, jadwalList.size());
     }
